@@ -91,7 +91,7 @@ cardioia-fase3/
 - **Relatório da Parte 2 (MQTT e dashboard):** [docs/relatorio_parte2_mqtt_dashboard.md](docs/relatorio_parte2_mqtt_dashboard.md)
 - **Relatório do Ir Além 1:** [Ir Além/ir-alem-1/relatorio_ir_alem_1.md](Ir%20Além/ir-alem-1/relatorio_ir_alem_1.md)
 - **Ir Além 2 (repositório separado):** https://github.com/pedromoreira427/cardioia-fase3-ir-alem2
-- **Vídeo do Ir Além 2 (YouTube, não listado):** COLAR_LINK_VIDEO
+- **Vídeo do Ir Além 2 (YouTube, não listado):** https://youtu.be/9ytPMF_4ls8
 
 **Sobre os prints:**
 
