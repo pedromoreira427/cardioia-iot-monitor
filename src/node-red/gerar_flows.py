@@ -23,6 +23,7 @@ UI_BASE = "u1a0000000000001"
 UI_TAB = "t1a0000000000001"
 G_MON = "g1a0000000000001"
 G_TEND = "g1a0000000000002"
+G_MED = "g1a0000000000003"
 
 # Cores. A cor de cada série (FC azul, temperatura laranja) é a mesma no
 # gráfico e na faixa do cartão, para o olho ligar um ao outro. As cores de
@@ -88,7 +89,10 @@ const bpmGrafico = d.bpm > 0 ? { topic: 'BPM', payload: d.bpm } : null;
 const tempGrafico = { topic: 'Temperatura', payload: d.temp };
 const painel = { topic: 'vitais', payload: { d: d, fc: fc, temp: temp, mov: mov,
                                              nivel: nivel, motivos: motivos } };
-return [bpmGrafico, tempGrafico, painel];
+// Medidores (gauge): FC só quando há leitura, para o ponteiro não cair a zero.
+const bpmMedidor = d.bpm > 0 ? { payload: d.bpm } : null;
+const tempMedidor = { payload: d.temp };
+return [bpmGrafico, tempGrafico, painel, bpmMedidor, tempMedidor];
 """
 
 FUNC_STATUS = r"""
@@ -339,6 +343,16 @@ TEMPLATE_GLOBAL = r"""
 """
 
 
+def gauge(id_, titulo, unidade, ordem, minimo, maximo, seg1, seg2, y):
+    return {
+        "id": id_, "type": "ui_gauge", "z": ABA, "name": titulo, "group": G_MED, "order": ordem,
+        "width": 6, "height": 4, "gtype": "gage", "title": titulo, "label": unidade,
+        "format": "{{value}}", "min": minimo, "max": maximo,
+        "colors": ["#0ca30c", "#fab219", "#d03b3b"], "seg1": seg1, "seg2": seg2,
+        "diff": False, "className": "", "x": 830, "y": y, "wires": [],
+    }
+
+
 def chart(id_, label, ordem, ymin, ymax, cor, y):
     return {
         "id": id_, "type": "ui_chart", "z": ABA, "name": label, "group": G_TEND, "order": ordem,
@@ -387,8 +401,13 @@ nos = [
 
     # Amostras ao vivo: regras fog, gráficos e painel
     mqtt_in("m1a0000000000001", "vitais (ao vivo)", "vitais", "json", "fn10000000000001", 120),
-    funcao("fn10000000000001", "Avaliar vitais (regras fog)", FUNC_VITAIS, 3,
-           [["ch10000000000001"], ["ch10000000000002"], ["fn10000000000004"]], 120),
+    funcao("fn10000000000001", "Avaliar vitais (regras fog)", FUNC_VITAIS, 5,
+           [["ch10000000000001"], ["ch10000000000002"], ["fn10000000000004"],
+            ["ga10000000000001"], ["ga10000000000002"]], 120),
+    # Medidores pedidos no enunciado. Faixas iguais às do Ir Além 1:
+    # verde normal, amarelo atenção, vermelho alerta.
+    gauge("ga10000000000001", "Frequência cardíaca", "bpm", 1, 40, 180, "100", "120", 300),
+    gauge("ga10000000000002", "Temperatura", "°C", 2, 34, 41, "37.5", "38", 340),
     chart("ch10000000000001", "Frequência cardíaca (bpm)", 1, "40", "180", COR_FC, 80),
     chart("ch10000000000002", "Temperatura corporal (°C)", 2, "34", "41", COR_TEMP, 120),
 
@@ -444,7 +463,9 @@ nos = [
      "order": 1, "disabled": False, "hidden": False},
     {"id": G_MON, "type": "ui_group", "name": "Paciente", "tab": UI_TAB, "order": 1,
      "disp": False, "width": 12, "collapse": False, "className": ""},
-    {"id": G_TEND, "type": "ui_group", "name": "Tendência dos últimos 5 minutos", "tab": UI_TAB, "order": 2,
+    {"id": G_MED, "type": "ui_group", "name": "Medidores", "tab": UI_TAB, "order": 2,
+     "disp": True, "width": 12, "collapse": False, "className": ""},
+    {"id": G_TEND, "type": "ui_group", "name": "Tendência dos últimos 5 minutos", "tab": UI_TAB, "order": 3,
      "disp": True, "width": 12, "collapse": False, "className": ""},
 ]
 

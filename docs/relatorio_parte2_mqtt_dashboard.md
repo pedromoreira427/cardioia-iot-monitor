@@ -104,6 +104,7 @@ O fluxo está em `src/node-red/flows.json` (gerado por `gerar_flows.py`, que dei
 | Cartões | frequência cardíaca (destaque), temperatura, tempo parado e umidade, cada um com valor, faixa de referência e estado |
 | Buffer offline | quantas amostras chegaram pelo `sync` e o horário original da última |
 | Histórico de alertas | últimos 6 alertas, com hora; os que vieram do buffer têm a etiqueta "offline". Só entra uma linha nova quando o tipo de problema muda, senão a mesma febre entraria a cada 5 s |
+| Medidores (gauge) | frequência cardíaca (40 a 180 bpm) e temperatura (34 a 41 °C), verde no normal, amarelo na atenção (FC acima de 100, temperatura a partir de 37,5) e vermelho no alerta (FC acima de 120, temperatura a partir de 38). A FC só atualiza quando há leitura, para o ponteiro não cair a zero |
 | Tendência | gráficos de FC (40 a 180 bpm) e temperatura (34 a 41 °C) dos últimos 5 minutos, um gráfico por grandeza (escalas diferentes não dividem eixo) |
 
 ## 8. Testes realizados
@@ -117,7 +118,9 @@ O dashboard foi testado nesta máquina com o Node-RED 4.1.17 e o `node-red-dashb
 
 No teste de volta da conexão, as 3 amostras de febre guardadas chegaram antes das 3 normais, confirmando a prioridade dos alertas.
 
-Esses quatro prints são da primeira versão do painel (medidores tipo gauge e LED). Depois redesenhei o painel no formato da seção 7 e testei de novo com o mesmo simulador: os níveis, o histórico (inclusive as febres vindas do buffer com a etiqueta offline) e o contador de sincronizadas funcionaram. Os prints com o ESP32 rodando no Wokwi, já no painel novo, ficam em `docs/img/wokwi_*.png`.
+Esses quatro prints são da primeira versão do painel (medidores tipo gauge e LED). Depois redesenhei o painel no formato da seção 7 e testei de novo com o mesmo simulador: os níveis, o histórico (inclusive as febres vindas do buffer com a etiqueta offline) e o contador de sincronizadas funcionaram.
+
+Os prints com o ESP32 rodando no Wokwi ao lado do painel novo ficam em `docs/img/wokwi_*.png` (normal, taquicardia de 164 bpm e sync com febre). Nessa rodada o painel ainda não tinha os medidores: ao conferir o enunciado, vi que tinha tirado os gauges no redesenho e os coloquei de volta. Os prints `docs/img/dashboard_medidores_normal.png` e `dashboard_medidores_alerta.png` mostram o painel final com os medidores, alimentado pelo simulador (na taquicardia de 134 bpm o medidor de FC fica vermelho).
 
 ## 9. Limitações
 

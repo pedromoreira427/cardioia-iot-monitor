@@ -42,8 +42,8 @@
     "type": "function",
     "z": "f1a0000000000001",
     "name": "Avaliar vitais (regras fog)",
-    "func": "const L = { fcAtencao: 100, taqui: 120, bradi: 50, tempAtencao: 37.5, febre: 38.0,\n            febreAlta: 39.5, semMov: 120 };\n\nconst d = msg.payload;\nif (typeof d !== 'object' || d === null || d.bpm === undefined) {\n    node.warn('Mensagem fora do formato esperado: ' + JSON.stringify(d));\n    return null;\n}\n\n// Nível de cada sinal. \"sem\" = bpm 0, ninguém apertando o botão: mostro\n// \"sem leitura\" em vez de disparar alarme a cada 5 s na demonstração.\nlet fc = { nivel: 'normal', estado: 'Normal' };\nif (d.bpm === 0) fc = { nivel: 'sem', estado: 'Sem leitura' };\nelse if (d.bpm > L.taqui) fc = { nivel: 'alerta', estado: 'Taquicardia' };\nelse if (d.bpm < L.bradi) fc = { nivel: 'alerta', estado: 'Bradicardia' };\nelse if (d.bpm > L.fcAtencao) fc = { nivel: 'atencao', estado: 'FC elevada' };\n\nlet temp = { nivel: 'normal', estado: 'Normal' };\nif (d.temp >= L.febreAlta) temp = { nivel: 'alerta', estado: 'Febre alta' };\nelse if (d.temp >= L.febre) temp = { nivel: 'alerta', estado: 'Febre' };\nelse if (d.temp >= L.tempAtencao) temp = { nivel: 'atencao', estado: 'Estado febril' };\n\nlet mov = d.semMov >= L.semMov ? { nivel: 'alerta', estado: 'Sem movimento' }\n                               : { nivel: 'normal', estado: 'Normal' };\n\n// Nível geral: o pior dos três. Crítico é a combinação perigosa, igual ao\n// Ir Além 1: febre com taquicardia, ou paciente parado com FC anormal.\nconst ordem = ['normal', 'sem', 'atencao', 'alerta', 'critico'];\nlet nivel = [fc, temp, mov].map(x => x.nivel)\n    .reduce((a, b) => ordem.indexOf(b) > ordem.indexOf(a) ? b : a, 'normal');\nif (nivel === 'sem') nivel = 'normal';\nconst febre = d.temp >= L.febre;\nconst fcAnormal = d.bpm > L.taqui || (d.bpm > 0 && d.bpm < L.bradi);\nif ((febre && d.bpm > L.taqui) || (d.semMov >= L.semMov && fcAnormal)) nivel = 'critico';\n\nconst motivos = [];\nif (fc.nivel === 'alerta' || fc.nivel === 'atencao') motivos.push(fc.estado + ' (' + d.bpm + ' bpm)');\nif (temp.nivel !== 'normal') motivos.push(temp.estado + ' (' + d.temp.toFixed(1).replace('.', ',') + ' °C)');\nif (mov.nivel !== 'normal') motivos.push('Sem movimento há ' + d.semMov + ' s');\n// A placa disse que é alerta mas a fog não achou motivo: respeita a placa.\nif (d.alerta === true && motivos.length === 0) {\n    nivel = 'alerta';\n    motivos.push('Alerta da placa: ' + (d.motivos || 'sem detalhe'));\n}\n\n// bpm 0 não entra no gráfico para não desenhar quedas falsas até zero.\nconst bpmGrafico = d.bpm > 0 ? { topic: 'BPM', payload: d.bpm } : null;\nconst tempGrafico = { topic: 'Temperatura', payload: d.temp };\nconst painel = { topic: 'vitais', payload: { d: d, fc: fc, temp: temp, mov: mov,\n                                             nivel: nivel, motivos: motivos } };\nreturn [bpmGrafico, tempGrafico, painel];",
-    "outputs": 3,
+    "func": "const L = { fcAtencao: 100, taqui: 120, bradi: 50, tempAtencao: 37.5, febre: 38.0,\n            febreAlta: 39.5, semMov: 120 };\n\nconst d = msg.payload;\nif (typeof d !== 'object' || d === null || d.bpm === undefined) {\n    node.warn('Mensagem fora do formato esperado: ' + JSON.stringify(d));\n    return null;\n}\n\n// Nível de cada sinal. \"sem\" = bpm 0, ninguém apertando o botão: mostro\n// \"sem leitura\" em vez de disparar alarme a cada 5 s na demonstração.\nlet fc = { nivel: 'normal', estado: 'Normal' };\nif (d.bpm === 0) fc = { nivel: 'sem', estado: 'Sem leitura' };\nelse if (d.bpm > L.taqui) fc = { nivel: 'alerta', estado: 'Taquicardia' };\nelse if (d.bpm < L.bradi) fc = { nivel: 'alerta', estado: 'Bradicardia' };\nelse if (d.bpm > L.fcAtencao) fc = { nivel: 'atencao', estado: 'FC elevada' };\n\nlet temp = { nivel: 'normal', estado: 'Normal' };\nif (d.temp >= L.febreAlta) temp = { nivel: 'alerta', estado: 'Febre alta' };\nelse if (d.temp >= L.febre) temp = { nivel: 'alerta', estado: 'Febre' };\nelse if (d.temp >= L.tempAtencao) temp = { nivel: 'atencao', estado: 'Estado febril' };\n\nlet mov = d.semMov >= L.semMov ? { nivel: 'alerta', estado: 'Sem movimento' }\n                               : { nivel: 'normal', estado: 'Normal' };\n\n// Nível geral: o pior dos três. Crítico é a combinação perigosa, igual ao\n// Ir Além 1: febre com taquicardia, ou paciente parado com FC anormal.\nconst ordem = ['normal', 'sem', 'atencao', 'alerta', 'critico'];\nlet nivel = [fc, temp, mov].map(x => x.nivel)\n    .reduce((a, b) => ordem.indexOf(b) > ordem.indexOf(a) ? b : a, 'normal');\nif (nivel === 'sem') nivel = 'normal';\nconst febre = d.temp >= L.febre;\nconst fcAnormal = d.bpm > L.taqui || (d.bpm > 0 && d.bpm < L.bradi);\nif ((febre && d.bpm > L.taqui) || (d.semMov >= L.semMov && fcAnormal)) nivel = 'critico';\n\nconst motivos = [];\nif (fc.nivel === 'alerta' || fc.nivel === 'atencao') motivos.push(fc.estado + ' (' + d.bpm + ' bpm)');\nif (temp.nivel !== 'normal') motivos.push(temp.estado + ' (' + d.temp.toFixed(1).replace('.', ',') + ' °C)');\nif (mov.nivel !== 'normal') motivos.push('Sem movimento há ' + d.semMov + ' s');\n// A placa disse que é alerta mas a fog não achou motivo: respeita a placa.\nif (d.alerta === true && motivos.length === 0) {\n    nivel = 'alerta';\n    motivos.push('Alerta da placa: ' + (d.motivos || 'sem detalhe'));\n}\n\n// bpm 0 não entra no gráfico para não desenhar quedas falsas até zero.\nconst bpmGrafico = d.bpm > 0 ? { topic: 'BPM', payload: d.bpm } : null;\nconst tempGrafico = { topic: 'Temperatura', payload: d.temp };\nconst painel = { topic: 'vitais', payload: { d: d, fc: fc, temp: temp, mov: mov,\n                                             nivel: nivel, motivos: motivos } };\n// Medidores (gauge): FC só quando há leitura, para o ponteiro não cair a zero.\nconst bpmMedidor = d.bpm > 0 ? { payload: d.bpm } : null;\nconst tempMedidor = { payload: d.temp };\nreturn [bpmGrafico, tempGrafico, painel, bpmMedidor, tempMedidor];",
+    "outputs": 5,
     "timeout": 0,
     "noerr": 0,
     "initialize": "",
@@ -60,8 +60,70 @@
       ],
       [
         "fn10000000000004"
+      ],
+      [
+        "ga10000000000001"
+      ],
+      [
+        "ga10000000000002"
       ]
     ]
+  },
+  {
+    "id": "ga10000000000001",
+    "type": "ui_gauge",
+    "z": "f1a0000000000001",
+    "name": "Frequência cardíaca",
+    "group": "g1a0000000000003",
+    "order": 1,
+    "width": 6,
+    "height": 4,
+    "gtype": "gage",
+    "title": "Frequência cardíaca",
+    "label": "bpm",
+    "format": "{{value}}",
+    "min": 40,
+    "max": 180,
+    "colors": [
+      "#0ca30c",
+      "#fab219",
+      "#d03b3b"
+    ],
+    "seg1": "100",
+    "seg2": "120",
+    "diff": false,
+    "className": "",
+    "x": 830,
+    "y": 300,
+    "wires": []
+  },
+  {
+    "id": "ga10000000000002",
+    "type": "ui_gauge",
+    "z": "f1a0000000000001",
+    "name": "Temperatura",
+    "group": "g1a0000000000003",
+    "order": 2,
+    "width": 6,
+    "height": 4,
+    "gtype": "gage",
+    "title": "Temperatura",
+    "label": "°C",
+    "format": "{{value}}",
+    "min": 34,
+    "max": 41,
+    "colors": [
+      "#0ca30c",
+      "#fab219",
+      "#d03b3b"
+    ],
+    "seg1": "37.5",
+    "seg2": "38",
+    "diff": false,
+    "className": "",
+    "x": 830,
+    "y": 340,
+    "wires": []
   },
   {
     "id": "ch10000000000001",
@@ -480,11 +542,22 @@
     "className": ""
   },
   {
+    "id": "g1a0000000000003",
+    "type": "ui_group",
+    "name": "Medidores",
+    "tab": "t1a0000000000001",
+    "order": 2,
+    "disp": true,
+    "width": 12,
+    "collapse": false,
+    "className": ""
+  },
+  {
     "id": "g1a0000000000002",
     "type": "ui_group",
     "name": "Tendência dos últimos 5 minutos",
     "tab": "t1a0000000000001",
-    "order": 2,
+    "order": 3,
     "disp": true,
     "width": 12,
     "collapse": false,

@@ -40,7 +40,7 @@ A própria placa decide se há alerta (taquicardia acima de 120 bpm, bradicardia
 
 A conexão é simulada pela variável booleana `wifiConectado`, controlada por uma chave deslizante no circuito. Sem conexão, as amostras vão para duas filas circulares na RAM: uma para leituras normais (2.880 amostras, 4 horas a 1 amostra a cada 5 s) e outra só para alertas (360 amostras). Quando a conexão volta, os pendentes são enviados (alertas primeiro), impressos no Monitor Serial e apagados da memória. O SPIFFS não foi usado porque é volátil no Wokwi; o enunciado aceita o Monitor Serial como alternativa.
 
-**Parte 2, névoa e nuvem (fog/cloud).** O ESP32 publica os dados via MQTT. Na demonstração uso o broker público da HiveMQ, porque o link do Wokwi é público e qualquer senha colada lá ficaria exposta. O firmware também compila com HiveMQ Cloud (TLS, porta 8883), com as credenciais num arquivo `segredos.h` que fica fora do Git. Um fluxo Node-RED assina os tópicos, confere de novo os limites (camada fog) e mostra um painel no estilo de monitor de beira de leito: cartões com os sinais vitais e o nível de cada um (normal, atenção, alerta, crítico), faixa de alarme com ícone e motivo, status da placa (com Last Will), contador de amostras sincronizadas do buffer offline, histórico de alertas e gráficos de tendência de FC e temperatura.
+**Parte 2, névoa e nuvem (fog/cloud).** O ESP32 publica os dados via MQTT. Na demonstração uso o broker público da HiveMQ, porque o link do Wokwi é público e qualquer senha colada lá ficaria exposta. O firmware também compila com HiveMQ Cloud (TLS, porta 8883), com as credenciais num arquivo `segredos.h` que fica fora do Git. Um fluxo Node-RED assina os tópicos, confere de novo os limites (camada fog) e mostra um painel no estilo de monitor de beira de leito: cartões com os sinais vitais e o nível de cada um (normal, atenção, alerta, crítico), faixa de alarme com ícone e motivo, medidores (gauge) de FC e temperatura, status da placa (com Last Will), contador de amostras sincronizadas do buffer offline, histórico de alertas e gráficos de tendência de FC e temperatura.
 
 **Ir Além 1.** API REST em Flask que recebe e consulta sinais vitais, com lógica de risco (normal, atenção, alerta, crítico) e e-mail de alerta simulado (arquivo `.eml` ou servidor SMTP local). Um cliente Python envia e consome os dados, inclusive repassando o que chega do MQTT.
 
@@ -56,6 +56,7 @@ A conexão é simulada pela variável booleana `wifiConectado`, controlada por u
 cardioia-fase3/
 ├── assets/                  # logo da FIAP
 ├── data/
+│   ├── log_serial_wokwi*.txt    # Monitor Serial dos 3 testes no Wokwi
 │   └── log_simulador_demo.txt   # saída do simulador Python (normal, alerta, offline, sync)
 ├── docs/
 │   ├── img/                     # prints do dashboard
@@ -92,7 +93,15 @@ cardioia-fase3/
 - **Ir Além 2 (repositório separado):** https://github.com/pedromoreira427/cardioia-fase3-ir-alem2
 - **Vídeo do Ir Além 2 (YouTube, não listado):** COLAR_LINK_VIDEO
 
-**Sobre os prints:** os arquivos `docs/img/teste_simulador_*.jpg` foram feitos com o simulador Python (`src/simulador/simulador_esp32.py`), que publica o mesmo JSON nos mesmos tópicos do ESP32. Serviram para testar o dashboard. Os prints com o ESP32 rodando no Wokwi ficam em `docs/img/wokwi_*.png`.
+**Sobre os prints:**
+
+- `docs/img/wokwi_*.png`: ESP32 rodando no Wokwi ao lado do dashboard (circuito, normal, taquicardia e sync com febre).
+- `docs/img/dashboard_medidores_*.png`: painel final, com os medidores (gauge), alimentado pelo simulador Python (`src/simulador/simulador_esp32.py`), que publica o mesmo JSON nos mesmos tópicos do ESP32.
+- `docs/img/teste_simulador_*.jpg`: primeira versão do painel, usada para testar o fluxo.
+
+![Dashboard com medidores](docs/img/dashboard_medidores_alerta.png)
+
+![ESP32 no Wokwi e dashboard](docs/img/wokwi_3_dashboard_alerta.png)
 
 ### Decisões técnicas
 
