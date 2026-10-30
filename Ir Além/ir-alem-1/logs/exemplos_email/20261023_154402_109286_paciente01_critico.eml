@@ -1,0 +1,26 @@
+Subject: [CardioIA][CRITICO] paciente01: bradicardia (44 bpm < 50), 
+ =?utf-8?q?aus=C3=AAncia?= de movimento =?utf-8?q?h=C3=A1?= 300 s, sem
+ movimento com =?utf-8?q?frequ=C3=AAncia_card=C3=ADaca?= anormal
+From: alertas@cardioia.local
+To: plantao-cardiologia@cardioia.local
+Date: Fri, 23 Oct 2026 15:44:02 -0300
+X-Priority: 1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Alerta automático do CardioIA - nível CRITICO
+
+Paciente: paciente01
+Horário da leitura: 23/10/2026 15:44:02
+Frequência cardíaca: 44 bpm
+Temperatura: 36.2 °C
+Tempo sem movimento: 300 s
+
+Motivos:
+  - bradicardia (44 bpm < 50)
+  - ausência de movimento há 300 s
+  - sem movimento com frequência cardíaca anormal
+
+Mensagem gerada automaticamente (projeto acadêmico, dados simulados).
+Não substitui avaliação médica.

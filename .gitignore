@@ -1,0 +1,28 @@
+# Credenciais (HiveMQ, e-mail): nunca versionar
+segredos.h
+.env
+*.env
+config.local.*
+
+# Build do PlatformIO
+.pio/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node-RED (credenciais ficam no flows_cred.json)
+*_cred.json
+.node-red/
+
+# Saídas temporárias
+saida/emails/*.eml
+*.log.tmp
+
+# Ir Além 1: banco local e e-mails gerados em execução (exemplos ficam em logs/)
+*.db
+saida/
+.pytest_cache/

@@ -1,0 +1,25 @@
+Escutando cardioia/rm568262/paciente01/vitais e /sync por 40 s...
+POST /vitais -> 201 | bpm=78 temp=38.6 semMov=6 | nível=alerta | sem e-mail (cooldown de 600 s)
+POST /vitais -> 201 | bpm=81 temp=38.7 semMov=7 | nível=alerta | sem e-mail (cooldown de 600 s)
+POST /vitais -> 201 | bpm=75 temp=38.6 semMov=6 | nível=alerta | sem e-mail (cooldown de 600 s)
+POST /vitais -> 201 | bpm=77 temp=38.5 semMov=10 | nível=alerta | sem e-mail (cooldown de 600 s)
+POST /vitais -> 201 | bpm=78 temp=38.7 semMov=17 | nível=alerta | sem e-mail (cooldown de 600 s)
+
+== GET /alertas ==
+  #15 alerta   febre (38.7 °C)
+  #14 alerta   febre (38.5 °C)
+  #13 alerta   febre (38.6 °C)
+  #12 alerta   febre (38.7 °C)
+  #11 alerta   febre (38.6 °C)
+  #9 critico  bradicardia (44 bpm < 50), ausência de movimento há 300 s, sem movimento com frequência cardíaca anormal
+  #8 alerta   ausência de movimento há 150 s
+  #7 critico  taquicardia (131 bpm > 120), febre (38.6 °C), febre com taquicardia
+  (11 alertas no total)
+
+== GET /vitais?limite=3 ==
+  #15 bpm=78 temp=38.7 nível=alerta
+  #14 bpm=77 temp=38.5 nível=alerta
+  #13 bpm=75 temp=38.6 nível=alerta
+
+== GET /pacientes/paciente01/resumo ==
+  {"alertas": 11, "bpm_max": 138, "bpm_medio": 90.3, "criticos": 2, "paciente": "paciente01", "temp_max": 38.7, "total": 15}

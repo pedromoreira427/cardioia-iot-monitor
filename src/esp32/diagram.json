@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "author": "Pedro Gustavo França Moreira (RM 568262)",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -105.3, "left": -139.8, "attrs": { "temperature": "36.6", "humidity": "55" } },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": 157.42, "left": -170.48, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": -70.6, "left": 172.8, "attrs": { "color": "red", "key": "b", "label": "Batimento (tecla B)", "bounce": "0" } },
+    { "type": "wokwi-slide-switch", "id": "sw1", "top": 52.4, "left": 185.5, "attrs": {} },
+    { "type": "wokwi-led", "id": "led_on", "top": 140.4, "left": 186.2, "attrs": { "color": "limegreen", "label": "Online" } },
+    { "type": "wokwi-led", "id": "led_al", "top": 140.4, "left": 243.8, "attrs": { "color": "red", "label": "Alerta" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 214.6, "left": 153.6, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 214.6, "left": 211.2, "rotate": 90, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "dht1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "dht1:SDA", "esp:15", "green", [ "v0" ] ],
+
+    [ "imu1:VCC", "esp:3V3", "red", [ "v0" ] ],
+    [ "imu1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "imu1:SDA", "esp:21", "blue", [ "v0" ] ],
+    [ "imu1:SCL", "esp:22", "yellow", [ "v0" ] ],
+
+    [ "btn1:1.l", "esp:4", "orange", [ "v0" ] ],
+    [ "btn1:2.l", "esp:GND.2", "black", [ "v0" ] ],
+
+    [ "sw1:2", "esp:13", "violet", [ "v0" ] ],
+    [ "sw1:3", "esp:GND.2", "black", [ "v0" ] ],
+
+    [ "led_on:A", "esp:26", "green", [ "v0" ] ],
+    [ "led_on:C", "r1:1", "black", [ "v0" ] ],
+    [ "r1:2", "esp:GND.2", "black", [ "v0" ] ],
+    [ "led_al:A", "esp:27", "red", [ "v0" ] ],
+    [ "led_al:C", "r2:1", "black", [ "v0" ] ],
+    [ "r2:2", "esp:GND.2", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

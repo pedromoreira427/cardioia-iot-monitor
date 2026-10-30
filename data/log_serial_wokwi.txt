@@ -1,0 +1,73 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1156
+load:0x40078000,len:11456
+ho 0 tail 12 room 4
+load:0x40080400,len:2972
+entry 0x400805dc
+
+=== CardioIA Fase 3 | monitor vestível simulado ===
+Amostra a cada 5 s | fila normais 2880 (4.0 h) | fila alertas 360 | 16 bytes por amostra
+[MPU] MPU6050 ok.
+[REDE] Wi-Fi iniciando (Wokwi-GUEST). Chave DESLIGADA.
+[OFFLINE] #1 guardada | T=36.6 U=55.0 BPM=0 semMov=3s alerta=0 | fila normais 1/2880, alertas 0/360, descartadas 0
+[OFFLINE] #2 guardada | T=36.6 U=55.0 BPM=0 semMov=8s alerta=0 | fila normais 2/2880, alertas 0/360, descartadas 0
+[OFFLINE] #3 guardada | T=36.6 U=55.0 BPM=0 semMov=13s alerta=0 | fila normais 3/2880, alertas 0/360, descartadas 0
+[OFFLINE] #4 guardada | T=36.6 U=55.0 BPM=0 semMov=18s alerta=0 | fila normais 4/2880, alertas 0/360, descartadas 0
+[OFFLINE] #5 guardada | T=36.6 U=55.0 BPM=0 semMov=23s alerta=0 | fila normais 5/2880, alertas 0/360, descartadas 0
+[MQTT] Conectando em broker.hivemq.com:1883 ...
+[MQTT] Conectado.
+[REDE] ONLINE. Pendentes: 0 alertas + 5 normais.
+[LIVE] {"id":"paciente01","seq":6,"ts":0,"up":30,"temp":36.6,"umid":55.0,"bpm":0,"semMov":28,"alerta":false,"motivos":"","origem":"live"}
+[SYNC] {"id":"paciente01","seq":1,"ts":0,"up":5,"temp":36.6,"umid":55.0,"bpm":0,"semMov":3,"alerta":false,"motivos":"","origem":"buffer"}
+[SYNC] {"id":"paciente01","seq":2,"ts":0,"up":10,"temp":36.6,"umid":55.0,"bpm":0,"semMov":8,"alerta":false,"motivos":"","origem":"buffer"}
+[SYNC] {"id":"paciente01","seq":3,"ts":0,"up":15,"temp":36.6,"umid":55.0,"bpm":0,"semMov":13,"alerta":false,"motivos":"","origem":"buffer"}
+[SYNC] {"id":"paciente01","seq":4,"ts":0,"up":20,"temp":36.6,"umid":55.0,"bpm":0,"semMov":18,"alerta":false,"motivos":"","origem":"buffer"}
+[SYNC] {"id":"paciente01","seq":5,"ts":0,"up":25,"temp":36.6,"umid":55.0,"bpm":0,"semMov":23,"alerta":false,"motivos":"","origem":"buffer"}
+[SYNC] Memória local limpa. Tudo sincronizado.
+[REDE] OFFLINE. As amostras passam a ser guardadas na memória local.
+[MQTT] Conectando em broker.hivemq.com:1883 ...
+[MQTT] Conectado.
+[REDE] ONLINE. Pendentes: 0 alertas + 0 normais.
+[LIVE] {"id":"paciente01","seq":7,"ts":1793301951,"up":35,"temp":36.6,"umid":55.0,"bpm":0,"semMov":33,"alerta":false,"motivos":"","origem":"live"}
+[REDE] OFFLINE. As amostras passam a ser guardadas na memória local.
+[MQTT] Conectando em broker.hivemq.com:1883 ...
+[MQTT] Conectado.
+[REDE] ONLINE. Pendentes: 0 alertas + 0 normais.
+[LIVE] {"id":"paciente01","seq":8,"ts":1793301957,"up":41,"temp":36.6,"umid":55.0,"bpm":0,"semMov":39,"alerta":false,"motivos":"","origem":"live"}
+[LIVE] {"id":"paciente01","seq":9,"ts":1793301962,"up":46,"temp":36.6,"umid":55.0,"bpm":50,"semMov":44,"alerta":false,"motivos":"","origem":"live"}
+[LIVE] {"id":"paciente01","seq":10,"ts":1793301967,"up":51,"temp":36.6,"umid":55.0,"bpm":47,"semMov":49,"alerta":true,"motivos":"bradicardia","origem":"live"}
+[LIVE] {"id":"paciente01","seq":11,"ts":1793301972,"up":56,"temp":36.6,"umid":55.0,"bpm":49,"semMov":54,"alerta":true,"motivos":"bradicardia","origem":"live"}
+[LIVE] {"id":"paciente01","seq":12,"ts":1793301977,"up":61,"temp":36.6,"umid":55.0,"bpm":0,"semMov":59,"alerta":false,"motivos":"","origem":"live"}
+[LIVE] {"id":"paciente01","seq":13,"ts":1793301982,"up":66,"temp":36.6,"umid":55.0,"bpm":0,"semMov":64,"alerta":false,"motivos":"","origem":"live"}
+[MQTT] Conectando em broker.hivemq.com:1883 ...
+[MQTT] Conectado.
+[LIVE] {"id":"paciente01","seq":14,"ts":1793301989,"up":72,"temp":36.6,"umid":55.0,"bpm":0,"semMov":71,"alerta":false,"motivos":"","origem":"live"}
+[LIVE] {"id":"paciente01","seq":15,"ts":1793301994,"up":78,"temp":37.8,"umid":55.0,"bpm":0,"semMov":76,"alerta":false,"motivos":"","origem":"live"}
+[LIVE] {"id":"paciente01","seq":16,"ts":1793301999,"up":83,"temp":39.1,"umid":55.0,"bpm":0,"semMov":81,"alerta":true,"motivos":"febre","origem":"live"}
+[LIVE] {"id":"paciente01","seq":17,"ts":1793302004,"up":88,"temp":40.3,"umid":55.0,"bpm":0,"semMov":86,"alerta":true,"motivos":"febre","origem":"live"}
+[LIVE] {"id":"paciente01","seq":18,"ts":1793302009,"up":93,"temp":37.8,"umid":55.0,"bpm":0,"semMov":91,"alerta":false,"motivos":"","origem":"live"}
+[LIVE] {"id":"paciente01","seq":19,"ts":1793302014,"up":98,"temp":38.2,"umid":55.0,"bpm":0,"semMov":96,"alerta":true,"motivos":"febre","origem":"live"}
+[LIVE] {"id":"paciente01","seq":20,"ts":1793302019,"up":103,"temp":38.5,"umid":55.0,"bpm":0,"semMov":101,"alerta":true,"motivos":"febre","origem":"live"}
+[MQTT] Conectando em broker.hivemq.com:1883 ...
+[MQTT] Conectado.
+[LIVE] {"id":"paciente01","seq":21,"ts":1793302024,"up":108,"temp":38.5,"umid":55.0,"bpm":0,"semMov":107,"alerta":true,"motivos":"febre","origem":"live"}
+[REDE] OFFLINE. As amostras passam a ser guardadas na memória local.
+[OFFLINE] #22 guardada | T=38.5 U=55.0 BPM=0 semMov=112s alerta=4 | fila normais 0/2880, alertas 1/360, descartadas 0
+[OFFLINE] #23 guardada | T=38.5 U=55.0 BPM=109 semMov=117s alerta=4 | fila normais 0/2880, alertas 2/360, descartadas 0
+[OFFLINE] #24 guardada | T=38.5 U=55.0 BPM=92 semMov=122s alerta=12 | fila normais 0/2880, alertas 3/360, descartadas 0
+[OFFLINE] #25 guardada | T=38.5 U=55.0 BPM=0 semMov=127s alerta=12 | fila normais 0/2880, alertas 4/360, descartadas 0
+[MQTT] Conectando em broker.hivemq.com:1883 ...
+[MQTT] Conectado.
+[REDE] ONLINE. Pendentes: 4 alertas + 0 normais.
+[LIVE] {"id":"paciente01","seq":26,"ts":1793302051,"up":135,"temp":38.5,"umid":55.0,"bpm":0,"semMov":133,"alerta":true,"motivos":"febre,sem_movimento","origem":"live"}
+[SYNC] {"id":"paciente01","seq":22,"ts":1793302029,"up":113,"temp":38.5,"umid":55.0,"bpm":0,"semMov":112,"alerta":true,"motivos":"febre","origem":"buffer"}
+[SYNC] {"id":"paciente01","seq":23,"ts":1793302034,"up":118,"temp":38.5,"umid":55.0,"bpm":109,"semMov":117,"alerta":true,"motivos":"febre","origem":"buffer"}
+[SYNC] {"id":"paciente01","seq":24,"ts":1793302039,"up":123,"temp":38.5,"umid":55.0,"bpm":92,"semMov":122,"alerta":true,"motivos":"febre,sem_movimento","origem":"buffer"}
+[SYNC] {"id":"paciente01","seq":25,"ts":1793302044,"up":128,"temp":38.5,"umid":55.0,"bpm":0,"semMov":127,"alerta":true,"motivos":"febre,sem_movimento","origem":"buffer"}
+[SYNC] Memória local limpa. Tudo sincronizado.
+[LIVE] {"id":"paciente01","seq":27,"ts":1793302056,"up":140,"temp":38.5,"umid":55.0,"bpm":0,"semMov":138,"alerta":true,"motivos":"febre,sem_movimento","origem":"live"}

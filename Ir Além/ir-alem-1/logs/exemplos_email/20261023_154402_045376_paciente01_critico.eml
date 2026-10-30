@@ -1,0 +1,25 @@
+Subject: [CardioIA][CRITICO] paciente01: taquicardia (131 bpm > 120), febre
+ (38.6 =?utf-8?b?wrBDKSw=?= febre com taquicardia
+From: alertas@cardioia.local
+To: plantao-cardiologia@cardioia.local
+Date: Fri, 23 Oct 2026 15:44:02 -0300
+X-Priority: 1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Alerta automático do CardioIA - nível CRITICO
+
+Paciente: paciente01
+Horário da leitura: 23/10/2026 15:44:02
+Frequência cardíaca: 131 bpm
+Temperatura: 38.6 °C
+Tempo sem movimento: 5 s
+
+Motivos:
+  - taquicardia (131 bpm > 120)
+  - febre (38.6 °C)
+  - febre com taquicardia
+
+Mensagem gerada automaticamente (projeto acadêmico, dados simulados).
+Não substitui avaliação médica.

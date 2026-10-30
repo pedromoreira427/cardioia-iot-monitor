@@ -1,0 +1,41 @@
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:1156
+load:0x40078000,len:11456
+ho 0 tail 12 room 4
+load:0x40080400,len:2972
+entry 0x400805dc
+
+=== CardioIA Fase 3 | monitor vestível simulado ===
+Amostra a cada 5 s | fila normais 2880 (4.0 h) | fila alertas 360 | 16 bytes por amostra
+[MPU] MPU6050 ok.
+[REDE] Wi-Fi iniciando (Wokwi-GUEST). Chave LIGADA.
+[MQTT] Conectando em broker.hivemq.com:1883 ...
+[MQTT] Conectado.
+[REDE] ONLINE. Pendentes: 0 alertas + 0 normais.
+[LIVE] {"id":"paciente01","seq":1,"ts":0,"up":5,"temp":36.6,"umid":55.0,"bpm":0,"semMov":3,"alerta":false,"motivos":"","origem":"live"}
+[LIVE] {"id":"paciente01","seq":2,"ts":1793374623,"up":10,"temp":36.6,"umid":55.0,"bpm":0,"semMov":8,"alerta":false,"motivos":"","origem":"live"}
+[LIVE] {"id":"paciente01","seq":3,"ts":1793374628,"up":15,"temp":36.6,"umid":55.0,"bpm":0,"semMov":13,"alerta":false,"motivos":"","origem":"live"}
+[LIVE] {"id":"paciente01","seq":4,"ts":1793374633,"up":20,"temp":36.6,"umid":55.0,"bpm":0,"semMov":18,"alerta":false,"motivos":"","origem":"live"}
+[MQTT] Conectando em broker.hivemq.com:1883 ...
+[MQTT] Conectado.
+[LIVE] {"id":"paciente01","seq":5,"ts":1793374638,"up":25,"temp":36.6,"umid":55.0,"bpm":164,"semMov":2,"alerta":true,"motivos":"taquicardia","origem":"live"}
+[MQTT] Conectando em broker.hivemq.com:1883 ...
+[MQTT] Conectado.
+[REDE] OFFLINE. As amostras passam a ser guardadas na memória local.
+[OFFLINE] #6 guardada | T=56.7 U=55.0 BPM=189 semMov=7s alerta=5 | fila normais 0/2880, alertas 1/360, descartadas 0
+[MQTT] Conectando em broker.hivemq.com:1883 ...
+[MQTT] Conectado.
+[REDE] ONLINE. Pendentes: 1 alertas + 0 normais.
+[SYNC] {"id":"paciente01","seq":6,"ts":1793374643,"up":30,"temp":56.7,"umid":55.0,"bpm":189,"semMov":7,"alerta":true,"motivos":"taquicardia,febre","origem":"buffer"}
+[SYNC] Memória local limpa. Tudo sincronizado.
+[LIVE] {"id":"paciente01","seq":7,"ts":1793374648,"up":35,"temp":38.5,"umid":55.0,"bpm":0,"semMov":12,"alerta":true,"motivos":"febre","origem":"live"}
+[REDE] OFFLINE. As amostras passam a ser guardadas na memória local.
+[MQTT] Conectando em broker.hivemq.com:1883 ...
+[MQTT] Conectado.
+[REDE] ONLINE. Pendentes: 0 alertas + 0 normais.
+[LIVE] {"id":"paciente01","seq":8,"ts":1793374653,"up":40,"temp":38.5,"umid":55.0,"bpm":0,"semMov":17,"alerta":true,"motivos":"febre","origem":"live"}

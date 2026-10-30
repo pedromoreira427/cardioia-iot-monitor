@@ -1,0 +1,26 @@
+[LIVE] {"id": "paciente01", "seq": 1, "ts": 1792780716, "up": 0, "temp": 36.7, "umid": 55.0, "bpm": 76, "semMov": 20, "alerta": false, "motivos": "", "origem": "live"}
+[LIVE] {"id": "paciente01", "seq": 2, "ts": 1792780721, "up": 5, "temp": 36.4, "umid": 50.0, "bpm": 81, "semMov": 1, "alerta": false, "motivos": "", "origem": "live"}
+[LIVE] {"id": "paciente01", "seq": 3, "ts": 1792780726, "up": 10, "temp": 36.7, "umid": 56.0, "bpm": 80, "semMov": 12, "alerta": false, "motivos": "", "origem": "live"}
+[LIVE] {"id": "paciente01", "seq": 4, "ts": 1792780731, "up": 15, "temp": 36.5, "umid": 55.0, "bpm": 79, "semMov": 15, "alerta": false, "motivos": "", "origem": "live"}
+[LIVE] {"id": "paciente01", "seq": 5, "ts": 1792780736, "up": 20, "temp": 36.8, "umid": 58.0, "bpm": 79, "semMov": 8, "alerta": false, "motivos": "", "origem": "live"}
+[LIVE] {"id": "paciente01", "seq": 6, "ts": 1792780741, "up": 25, "temp": 36.7, "umid": 56.0, "bpm": 79, "semMov": 0, "alerta": false, "motivos": "", "origem": "live"}
+[LIVE] {"id": "paciente01", "seq": 7, "ts": 1792780746, "up": 30, "temp": 36.6, "umid": 57.0, "bpm": 130, "semMov": 0, "alerta": true, "motivos": "taquicardia", "origem": "live"}
+[LIVE] {"id": "paciente01", "seq": 8, "ts": 1792780751, "up": 35, "temp": 36.6, "umid": 58.0, "bpm": 134, "semMov": 12, "alerta": true, "motivos": "taquicardia", "origem": "live"}
+[LIVE] {"id": "paciente01", "seq": 9, "ts": 1792780756, "up": 40, "temp": 36.5, "umid": 57.0, "bpm": 131, "semMov": 4, "alerta": true, "motivos": "taquicardia", "origem": "live"}
+[LIVE] {"id": "paciente01", "seq": 10, "ts": 1792780761, "up": 45, "temp": 36.4, "umid": 53.0, "bpm": 125, "semMov": 19, "alerta": true, "motivos": "taquicardia", "origem": "live"}
+[OFFLINE] #11 guardada (1 pendentes)
+[OFFLINE] #12 guardada (2 pendentes)
+[OFFLINE] #13 guardada (3 pendentes)
+[OFFLINE] #14 guardada (4 pendentes)
+[OFFLINE] #15 guardada (5 pendentes)
+[OFFLINE] #16 guardada (6 pendentes)
+[SYNC] {"id": "paciente01", "seq": 11, "ts": 1792780766, "up": 50, "temp": 38.6, "umid": 52.0, "bpm": 77, "semMov": 5, "alerta": true, "motivos": "febre", "origem": "buffer"}
+[SYNC] {"id": "paciente01", "seq": 12, "ts": 1792780771, "up": 55, "temp": 38.5, "umid": 55.0, "bpm": 77, "semMov": 8, "alerta": true, "motivos": "febre", "origem": "buffer"}
+[SYNC] {"id": "paciente01", "seq": 13, "ts": 1792780776, "up": 60, "temp": 38.5, "umid": 56.0, "bpm": 75, "semMov": 10, "alerta": true, "motivos": "febre", "origem": "buffer"}
+[SYNC] {"id": "paciente01", "seq": 14, "ts": 1792780781, "up": 65, "temp": 36.5, "umid": 53.0, "bpm": 78, "semMov": 8, "alerta": false, "motivos": "", "origem": "buffer"}
+[SYNC] {"id": "paciente01", "seq": 15, "ts": 1792780786, "up": 70, "temp": 36.7, "umid": 55.0, "bpm": 77, "semMov": 13, "alerta": false, "motivos": "", "origem": "buffer"}
+[SYNC] {"id": "paciente01", "seq": 16, "ts": 1792780791, "up": 75, "temp": 36.7, "umid": 51.0, "bpm": 72, "semMov": 14, "alerta": false, "motivos": "", "origem": "buffer"}
+[LIVE] {"id": "paciente01", "seq": 17, "ts": 1792780796, "up": 80, "temp": 36.7, "umid": 54.0, "bpm": 77, "semMov": 5, "alerta": false, "motivos": "", "origem": "live"}
+[LIVE] {"id": "paciente01", "seq": 18, "ts": 1792780801, "up": 85, "temp": 36.6, "umid": 54.0, "bpm": 76, "semMov": 7, "alerta": false, "motivos": "", "origem": "live"}
+[LIVE] {"id": "paciente01", "seq": 19, "ts": 1792780806, "up": 90, "temp": 36.7, "umid": 56.0, "bpm": 81, "semMov": 4, "alerta": false, "motivos": "", "origem": "live"}
+[LIVE] {"id": "paciente01", "seq": 20, "ts": 1792780811, "up": 95, "temp": 36.6, "umid": 53.0, "bpm": 78, "semMov": 17, "alerta": false, "motivos": "", "origem": "live"}

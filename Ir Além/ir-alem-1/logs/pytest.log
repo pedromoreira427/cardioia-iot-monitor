@@ -1,0 +1,45 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\viena\AppData\Local\Programs\Python\Python311\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\viena\Documents\tios 2\fase 3\Atividade CardioIA\cardioia-fase3\Ir Além\ir-alem-1
+plugins: anyio-4.14.2
+collecting ... collected 36 items
+
+tests/test_api.py::test_saude_sem_chave PASSED                           [  2%]
+tests/test_api.py::test_sem_chave_retorna_401 PASSED                     [  5%]
+tests/test_api.py::test_post_normal_nao_envia_email PASSED               [  8%]
+tests/test_api.py::test_post_alerta_gera_eml PASSED                      [ 11%]
+tests/test_api.py::test_cooldown_evita_email_repetido PASSED             [ 13%]
+tests/test_api.py::test_problema_novo_avisa_mesmo_no_cooldown PASSED     [ 16%]
+tests/test_api.py::test_critico_tem_prioridade_alta PASSED               [ 19%]
+tests/test_api.py::test_duplicada_e_ignorada PASSED                      [ 22%]
+tests/test_api.py::test_invalida_retorna_422 PASSED                      [ 25%]
+tests/test_api.py::test_consultas PASSED                                 [ 27%]
+tests/test_email_smtp.py::test_envio_smtp_local PASSED                   [ 30%]
+tests/test_risco.py::test_niveis[78-36.6-10-normal] PASSED               [ 33%]
+tests/test_risco.py::test_niveis[100-36.6-10-normal] PASSED              [ 36%]
+tests/test_risco.py::test_niveis[101-36.6-10-atencao] PASSED             [ 38%]
+tests/test_risco.py::test_niveis[120-36.6-10-atencao] PASSED             [ 41%]
+tests/test_risco.py::test_niveis[121-36.6-10-alerta] PASSED              [ 44%]
+tests/test_risco.py::test_niveis[50-36.6-10-normal] PASSED               [ 47%]
+tests/test_risco.py::test_niveis[49-36.6-10-alerta] PASSED               [ 50%]
+tests/test_risco.py::test_niveis[0-36.6-10-atencao] PASSED               [ 52%]
+tests/test_risco.py::test_niveis[78-37.5-10-atencao] PASSED              [ 55%]
+tests/test_risco.py::test_niveis[78-38.0-10-alerta] PASSED               [ 58%]
+tests/test_risco.py::test_niveis[78-39.8-10-alerta] PASSED               [ 61%]
+tests/test_risco.py::test_niveis[78-36.6-119-normal] PASSED              [ 63%]
+tests/test_risco.py::test_niveis[78-36.6-120-alerta] PASSED              [ 66%]
+tests/test_risco.py::test_niveis[130-38.5-10-critico] PASSED             [ 69%]
+tests/test_risco.py::test_niveis[45-36.6-300-critico] PASSED             [ 72%]
+tests/test_risco.py::test_niveis[130-36.6-300-critico] PASSED            [ 75%]
+tests/test_risco.py::test_motivos_acumulam PASSED                        [ 77%]
+tests/test_risco.py::test_so_alerta_e_critico_disparam_email PASSED      [ 80%]
+tests/test_risco.py::test_validacao[dados0-id] PASSED                    [ 83%]
+tests/test_risco.py::test_validacao[dados1-bpm] PASSED                   [ 86%]
+tests/test_risco.py::test_validacao[dados2-bpm] PASSED                   [ 88%]
+tests/test_risco.py::test_validacao[dados3-temp fora] PASSED             [ 91%]
+tests/test_risco.py::test_validacao[dados4-bpm fora] PASSED              [ 94%]
+tests/test_risco.py::test_validacao[dados5-negativo] PASSED              [ 97%]
+tests/test_risco.py::test_amostra_do_esp32_e_valida PASSED               [100%]
+
+============================= 36 passed in 1.33s ==============================

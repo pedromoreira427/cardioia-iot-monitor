@@ -1,0 +1,21 @@
+Subject: [CardioIA][ALERTA] paciente01: taquicardia (134 bpm > 120)
+From: alertas@cardioia.local
+To: plantao-cardiologia@cardioia.local
+Date: Fri, 23 Oct 2026 15:44:01 -0300
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+Alerta automático do CardioIA - nível ALERTA
+
+Paciente: paciente01
+Horário da leitura: 23/10/2026 15:44:01
+Frequência cardíaca: 134 bpm
+Temperatura: 36.9 °C
+Tempo sem movimento: 2 s
+
+Motivos:
+  - taquicardia (134 bpm > 120)
+
+Mensagem gerada automaticamente (projeto acadêmico, dados simulados).
+Não substitui avaliação médica.

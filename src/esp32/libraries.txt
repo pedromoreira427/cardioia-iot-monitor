@@ -1,0 +1,4 @@
+# Bibliotecas usadas no Wokwi (wokwi.com > aba Library Manager)
+DHT sensor library
+Adafruit Unified Sensor
+PubSubClient

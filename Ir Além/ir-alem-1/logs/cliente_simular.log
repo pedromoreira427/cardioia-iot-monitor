@@ -1,0 +1,55 @@
+== Enviando 10 amostras para http://127.0.0.1:5000/api/v1 ==
+
+[1] normal
+POST /vitais -> 201 | bpm=78 temp=36.6 semMov=10 | nível=normal | sem e-mail (nível sem e-mail)
+
+[2] normal
+POST /vitais -> 201 | bpm=82 temp=36.7 semMov=4 | nível=normal | sem e-mail (nível sem e-mail)
+
+[3] atenção: frequência elevada
+POST /vitais -> 201 | bpm=108 temp=36.8 semMov=3 | nível=atencao | sem e-mail (nível sem e-mail)
+
+[4] taquicardia
+POST /vitais -> 201 | bpm=134 temp=36.9 semMov=2 | nível=alerta | e-mail ENVIADO
+
+[5] taquicardia repetida (cooldown do e-mail)
+POST /vitais -> 201 | bpm=138 temp=37.0 semMov=2 | nível=alerta | sem e-mail (cooldown de 600 s)
+
+[6] febre
+POST /vitais -> 201 | bpm=88 temp=38.4 semMov=15 | nível=alerta | e-mail ENVIADO
+
+[7] crítico: febre + taquicardia
+POST /vitais -> 201 | bpm=131 temp=38.6 semMov=5 | nível=critico | e-mail ENVIADO
+
+[8] ausência de movimento
+POST /vitais -> 201 | bpm=72 temp=36.5 semMov=150 | nível=alerta | e-mail ENVIADO
+
+[9] crítico: parado + bradicardia
+POST /vitais -> 201 | bpm=44 temp=36.2 semMov=300 | nível=critico | e-mail ENVIADO
+
+[10] sem leitura de pulso
+POST /vitais -> 201 | bpm=0 temp=36.6 semMov=8 | nível=atencao | sem e-mail (nível sem e-mail)
+
+== Reenviando a última amostra (simula sync duplicado do ESP32) ==
+POST /vitais -> 200 | bpm=0 temp=36.6 semMov=8 | nível=atencao | sem e-mail (-)
+
+== Amostra inválida (temperatura impossível) ==
+POST /vitais -> 422 | bpm=80 temp=52.0 semMov=1 | nível=None | sem e-mail (-)
+  resposta: {'detalhes': ['temp fora da faixa possível (25 a 45 °C)'], 'erro': 'amostra inválida'}
+
+== GET /alertas ==
+  #9 critico  bradicardia (44 bpm < 50), ausência de movimento há 300 s, sem movimento com frequência cardíaca anormal
+  #8 alerta   ausência de movimento há 150 s
+  #7 critico  taquicardia (131 bpm > 120), febre (38.6 °C), febre com taquicardia
+  #6 alerta   febre (38.4 °C)
+  #5 alerta   taquicardia (138 bpm > 120)
+  #4 alerta   taquicardia (134 bpm > 120)
+  (6 alertas no total)
+
+== GET /vitais?limite=3 ==
+  #10 bpm=0 temp=36.6 nível=atencao
+  #9 bpm=44 temp=36.2 nível=critico
+  #8 bpm=72 temp=36.5 nível=alerta
+
+== GET /pacientes/paciente01/resumo ==
+  {"alertas": 6, "bpm_max": 138, "bpm_medio": 97.2, "criticos": 2, "paciente": "paciente01", "temp_max": 38.6, "total": 10}
