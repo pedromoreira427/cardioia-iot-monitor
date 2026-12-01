@@ -22,7 +22,7 @@
 ## 📁 Onde está cada entrega
 
 - **Ir Além 1, REST + e-mail (RPA):** pasta [`ir-alem-1/`](ir-alem-1/). API REST em Flask, cliente Python, lógica de risco, e-mail de alerta simulado e testes.
-- **Ir Além 2, IA em séries temporais:** repositório separado, como pede o enunciado: [cardioia-fase3-ir-alem2](https://github.com/pedromoreira427/cardioia-fase3-ir-alem2). Regressão logística x rede de neurônios LIF em batimentos de ECG.
+- **Ir Além 2, IA em séries temporais:** repositório separado, como pede o enunciado: [ecg-spiking-neural-network](https://github.com/pedromoreira427/ecg-spiking-neural-network). Regressão logística x rede de neurônios LIF em batimentos de ECG.
 
 ## 📋 Licença
 

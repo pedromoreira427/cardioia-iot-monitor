@@ -44,7 +44,7 @@ A conexão é simulada pela variável booleana `wifiConectado`, controlada por u
 
 **Ir Além 1.** API REST em Flask que recebe e consulta sinais vitais, com lógica de risco (normal, atenção, alerta, crítico) e e-mail de alerta simulado (arquivo `.eml` ou servidor SMTP local). Um cliente Python envia e consome os dados, inclusive repassando o que chega do MQTT.
 
-**Ir Além 2.** Comparação entre regressão logística e uma rede de neurônios LIF (só NumPy) para classificar batimentos de ECG. Está num repositório separado: [cardioia-fase3-ir-alem2](https://github.com/pedromoreira427/cardioia-fase3-ir-alem2).
+**Ir Além 2.** Comparação entre regressão logística e uma rede de neurônios LIF (só NumPy) para classificar batimentos de ECG. Está num repositório separado: [ecg-spiking-neural-network](https://github.com/pedromoreira427/ecg-spiking-neural-network).
 
 > ⚠️ Projeto acadêmico com dados simulados. Não deve ser usado para diagnóstico ou monitoramento real.
 
@@ -76,7 +76,7 @@ cardioia-fase3/
 │   │   └── gerar_flows.py           # script que gera o flows.json
 │   └── simulador/
 │       └── simulador_esp32.py       # publica o mesmo JSON do ESP32 (para testes)
-├── Ir Além/
+├── ir-alem/
 │   └── ir-alem-1/                   # API REST, risco, e-mail e testes
 ├── .gitignore
 └── README.md
@@ -89,8 +89,8 @@ cardioia-fase3/
 - **Projeto no Wokwi:** https://wokwi.com/projects/479243731777480705
 - **Relatório da Parte 1 (edge e resiliência offline):** [docs/relatorio_parte1_edge.md](docs/relatorio_parte1_edge.md)
 - **Relatório da Parte 2 (MQTT e dashboard):** [docs/relatorio_parte2_mqtt_dashboard.md](docs/relatorio_parte2_mqtt_dashboard.md)
-- **Relatório do Ir Além 1:** [Ir Além/ir-alem-1/relatorio_ir_alem_1.md](Ir%20Além/ir-alem-1/relatorio_ir_alem_1.md)
-- **Ir Além 2 (repositório separado):** https://github.com/pedromoreira427/cardioia-fase3-ir-alem2
+- **Relatório do Ir Além 1:** [ir-alem/ir-alem-1/relatorio_ir_alem_1.md](ir-alem/ir-alem-1/relatorio_ir_alem_1.md)
+- **Ir Além 2 (repositório separado):** https://github.com/pedromoreira427/ecg-spiking-neural-network
 - **Vídeo do Ir Além 2 (YouTube, não listado):** https://youtu.be/9ytPMF_4ls8
 
 **Sobre os prints:**
@@ -200,7 +200,7 @@ O cenário padrão passa por normal, taquicardia, período offline e sincroniza�
 
 ### Ir Além 1
 
-Instruções em [Ir Além/ir-alem-1/README.md](Ir%20Além/ir-alem-1/README.md).
+Instruções em [ir-alem/ir-alem-1/README.md](ir-alem/ir-alem-1/README.md).
 
 ---
 
