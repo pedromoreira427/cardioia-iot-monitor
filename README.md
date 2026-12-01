@@ -1,34 +1,23 @@
-# FIAP - Faculdade de Informática e Administração Paulista
+# CardioIA IoT: monitor cardíaco vestível com edge computing e MQTT
 
-<p align="center">
-<a href="https://www.fiap.com.br/">
-  <img src="assets/logo-fiap.png"
-       alt="FIAP - Faculdade de Informática e Administração Paulista"
-       width="40%">
-</a>
-</p>
+**Pipeline IoT completo de um sinal de saúde: ESP32 captura e decide o alerta na borda, guarda até 4 h de leituras sem internet, publica via MQTT e alimenta um painel Node-RED e uma API REST com alertas por e-mail.**
 
-<br>
+[![testes](https://github.com/pedromoreira427/cardioia-iot-monitor/actions/workflows/testes.yml/badge.svg)](https://github.com/pedromoreira427/cardioia-iot-monitor/actions/workflows/testes.yml) ![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=flat-square&logo=espressif&logoColor=white) ![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white) ![MQTT](https://img.shields.io/badge/MQTT-660066?style=flat-square&logo=mqtt&logoColor=white) ![Node--RED](https://img.shields.io/badge/Node----RED-8F0000?style=flat-square&logo=nodered&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Flask](https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white) ![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
 
-# CardioIA Fase 3: Monitoramento Contínuo (IoT na Saúde)
+## ✨ Destaques
 
-## 👨‍🎓 Integrante
+- **Edge computing:** a placa detecta taquicardia, bradicardia, febre e imobilidade e acende o alarme local mesmo sem rede.
+- **Resiliência offline:** duas filas circulares em RAM (2.880 leituras + 360 alertas, amostra compactada em 16 bytes); ao reconectar, envia alertas primeiro e com o horário original.
+- **Fog + cloud:** MQTT com Last Will, regras reaplicadas no Node-RED e painel no estilo monitor de beira de leito.
+- **API REST em Flask** com classificação de risco e e-mail de alerta, coberta por **36 testes automatizados**.
 
-- Pedro Gustavo França Moreira (RM 568262)
-
-## 👩‍🏫 Professores
-
-### Tutor(a)
-- Sabrina Otoni
-
-### Coordenador(a)
-- André Godoi
+![Dashboard com medidores](docs/img/dashboard_medidores_alerta.png)
 
 ---
 
 ## 📜 Descrição
 
-Nesta fase o CardioIA ganha um protótipo de monitor cardíaco vestível. A ideia é simular o caminho completo de um dado de saúde em IoT: **captura, processamento, transmissão, visualização e alerta**.
+O CardioIA IoT é um protótipo de monitor cardíaco vestível. A ideia é simular o caminho completo de um dado de saúde em IoT: **captura, processamento, transmissão, visualização e alerta**.
 
 **Parte 1, borda (edge computing).** Um ESP32 no Wokwi lê três sensores:
 
@@ -53,8 +42,7 @@ A conexão é simulada pela variável booleana `wifiConectado`, controlada por u
 ## 📁 Estrutura de pastas
 
 ```
-cardioia-fase3/
-├── assets/                  # logo da FIAP
+cardioia-iot-monitor/
 ├── data/
 │   ├── log_serial_wokwi*.txt    # Monitor Serial dos 3 testes no Wokwi
 │   └── log_simulador_demo.txt   # saída do simulador Python (normal, alerta, offline, sync)
@@ -204,13 +192,16 @@ Instruções em [ir-alem/ir-alem-1/README.md](ir-alem/ir-alem-1/README.md).
 
 ---
 
-## 🗃 Histórico de lançamentos
+## 🎓 Contexto acadêmico
 
-* 0.1.0 - 23/10/2026
-    * Firmware ESP32 com resiliência offline, fluxo Node-RED, simulador Python e Ir Além 1.
+Projeto do curso de Inteligência Artificial da FIAP (CardioIA, Fase 3). O README partiu do modelo de repositório da FIAP (CC BY 4.0).
 
----
+Tutora: Sabrina Otoni · Coordenador: André Godoi
 
-## 📋 Licença
+## 👤 Autor
 
-<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://github.com/SabrinaOtoni/TEMPLATE-FIAP-GRAD-ON-IA">MODELO GIT FIAP</a> por <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://fiap.com.br">FIAP</a> está licenciado sobre <a href="http://creativecommons.org/licenses/by/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">Attribution 4.0 International</a>.</p>
+**Pedro Gustavo França Moreira** · [LinkedIn](https://www.linkedin.com/in/pedrogu-moreira) · [GitHub](https://github.com/pedromoreira427)
+
+## 📄 Licença
+
+Código sob licença [MIT](LICENSE).
